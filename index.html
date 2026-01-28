@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS Motors - TATA Parts Catalog</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #1e3c72;
+            --secondary-color: #2a5298;
+            --accent-color: #667eea;
+            --text-dark: #2d3748;
+            --text-light: #6c757d;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white !important;
+            letter-spacing: 1px;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: white !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-section p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+
+        .stats-section {
+            background: var(--bg-light);
+            padding: 40px 0;
+            border-bottom: 3px solid #e9ecef;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .products-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border-color: var(--accent-color);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: var(--bg-light);
+            overflow: hidden;
+        }
+
+        .product-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+
+        .product-body {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            min-height: 2.8rem;
+        }
+
+        .product-code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            background: var(--bg-light);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .product-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .currency {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.5);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .product-image-wrapper {
+                height: 200px;
+            }
+        }
+
+        .printable-content {
+            background: white;
+        }
+
+        @media print {
+            .navbar, .print-btn, .footer {
+                display: none;
+            }
+
+            .hero-section {
+                padding: 40px 0;
+            }
+
+            .printable-content {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-gear-fill me-2"></i>SS Motors
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="printable-content">
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-content text-center">
+                <h1>TATA PARTS CATALOG</h1>
+                <p>Premium Automotive Components & Accessories</p>
+                <p class="lead">Your trusted partner for genuine TATA vehicle parts</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">Total Parts</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-number">₹64,880</div>
+                        <div class="stat-label">Total Value</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Genuine Parts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Our Product Range</h2>
+            <p class="section-subtitle">Quality parts for TATA vehicles - Engineered for excellence</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #1</span>
+                            <img src="Clutch_Plate.jpeg" alt="KIT CL/PR PLATE TATA ACE W/BRG" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">KIT CL/PR PLATE TATA ACE W/BRG</h5>
+                            <div class="product-code">885425102829</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>2,350</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #3</span>
+                            <img src="Wheel_Rim.jpeg" alt="WHEEL RIM ASSY-OFFER DRG" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">WHEEL RIM ASSY-OFFER DRG</h5>
+                            <div class="product-code">282940100107</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>1,100</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #4</span>
+                            <img src="Timing_Belt.jpeg" alt="TIMING BELT KIT" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">TIMING BELT KIT</h5>
+                            <div class="product-code">885405022829</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>1,700</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #5</span>
+                            <img src="Oil_Filter.jpeg" alt="KIT-OIL & FUEL FILTER ELEMENTS" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">KIT-OIL & FUEL FILTER ELEMENTS (ACE)</h5>
+                            <div class="product-code">885499102829</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>275</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #6</span>
+                            <img src="Clutch_Plate.jpeg" alt="CLUTCH SET WITH BEARING SUPER ACE" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">CLUTCH SET WITH BEARING SUPER ACE</h5>
+                            <div class="product-code">885425012818</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>3,800</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #7</span>
+                            <img src="Assyria_Clutch_Cable.jpeg" alt="ASSY CLUTCH CABLE 2010MM ACE" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">ASSY CLUTCH CABLE 2010MM ACE</h5>
+                            <div class="product-code">282929100130</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>400</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #8</span>
+                            <img src="Belt_Kit_Ace.jpeg" alt="ASSY.TOP COVER" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">ASSY.TOP COVER(GEAR TOP ASSY)</h5>
+                            <div class="product-code">285126700112</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>1,450</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #9</span>
+                            <img src="Clutch_Plate.jpeg" alt="CLUTCH SET WITH BEARING EXPRESS" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">CLUTCH SET WITH BEARING EXPRESS</h5>
+                            <div class="product-code">885425092829</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>3,900</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #10</span>
+                            <img src="Assyria_Clutch_Cable.jpeg" alt="ACCL. CABLE 2800MM ACE" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">ACCL. CABLE 2800MM ACE</h5>
+                            <div class="product-code">282930100132</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>400</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #11</span>
+                            <img src="Ace_engine_overhauling_kit.jpeg" alt="ACE ENG. OVER HAULING KIT ACE" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">ACE ENG. OVER HAULING KIT ACE (1.8 Gasket Col Liner S)</h5>
+                            <div class="product-code">885401012829</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>6,000</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #12</span>
+                            <img src="Oil_Filter.jpeg" alt="RADIATOR CAP" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">RADIATOR CAP</h5>
+                            <div class="product-code">278850100107</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>190</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #13</span>
+                            <img src="Belt_Kit_Ace.jpeg" alt="GEAR BOX BED ACE" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">GEAR BOX BED ACE</h5>
+                            <div class="product-code">278824200105</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>980</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #14</span>
+                            <img src="Oil_Filter.jpeg" alt="VALVE DOOR GASKET ACE" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">VALVE DOOR GASKET ACE</h5>
+                            <div class="product-code">278801155303</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>270</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #15</span>
+                            <img src="Wheel_Rim.jpeg" alt="FRONT WHEEL BEARING KIT" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">FRONT WHEEL BEARING KIT</h5>
+                            <div class="product-code">886733000007</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>450</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #16</span>
+                            <img src="Oil_Filter.jpeg" alt="WATER PUMP ASSY" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">WATER PUMP ASSY</h5>
+                            <div class="product-code">886720000003</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>800</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #17</span>
+                            <img src="Timing_Belt.jpeg" alt="Timing Belt Ace" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">Timing Belt Ace</h5>
+                            <div class="product-code">886709000021</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>700</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #18</span>
+                            <img src="Belt_Kit_Ace.jpeg" alt="UJ Cross" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">UJ Cross (Dia22X55mm)- Ace</h5>
+                            <div class="product-code">886741000043</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>380</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #19</span>
+                            <img src="Wheel_Rim.jpeg" alt="Bearing REAR WHEEL" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">Bearing REAR WHEEL</h5>
+                            <div class="product-code">886735000003</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>290</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #20</span>
+                            <img src="Oil_Filter.jpeg" alt="Glow Plug" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">Glow Plug</h5>
+                            <div class="product-code">886781000067</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>225</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #21</span>
+                            <img src="Ace_engine_overhauling_kit.jpeg" alt="ACE CYLINDER HEAD" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">ACE CYLINDER HEAD</h5>
+                            <div class="product-code">278801150102</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>10,500</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #22</span>
+                            <img src="Ace_engine_overhauling_kit.jpeg" alt="ENG. O/H KIT ACE" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">ENG. O/H KIT ACE (1.8 Gasket Col Liner S WITH MLS GASKET)</h5>
+                            <div class="product-code">885401022788</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>8,200</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <span class="product-badge">ITEM #23</span>
+                            <img src="Ace_engine_overhauling_kit.jpeg" alt="SUPER ACE ENGINE OVERHAULING KIT" class="img-fluid">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">SUPER ACE ENGINE OVERHAULING KIT</h5>
+                            <div class="product-code">885440102818</div>
+                            <div class="product-footer">
+                                <div>
+                                    <span class="product-price"><span class="currency">₹</span>15,000</span>
+                                </div>
+                                <button class="btn btn-view btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>SS Motors</h5>
+                    <p>Your trusted partner for genuine TATA vehicle parts. We provide premium automotive components and accessories with unmatched quality and service.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="#products" class="text-white-50 text-decoration-none">Products</a></li>
+                        <li><a href="#about" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="#contact" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <p class="mb-1"><i class="bi bi-geo-alt me-2"></i>Authorized TATA Parts Dealer</p>
+                    <p class="mb-1"><i class="bi bi-telephone me-2"></i>Contact your local dealer</p>
+                    <p class="mb-0"><i class="bi bi-envelope me-2"></i>info@ssmotors.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">© 2026 SS Motors | All prices are subject to change | For inquiries, contact your authorized dealer</p>
+            </div>
+        </div>
+    </footer>
+
+    <div style="position: fixed; bottom: 30px; right: 30px; z-index: 1000; display: flex; flex-direction: column; gap: 10px;">
+        <!-- <button class="print-btn" onclick="downloadPDF()" id="pdfBtn" style="position: relative; margin-bottom: 0;">
+            <i class="bi bi-download me-2"></i>Download PDF
+        </button> -->
+        <button class="print-btn" onclick="printPage()" style="position: relative; margin-bottom: 0; background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+            <i class="bi bi-printer me-2"></i>Print
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function preloadImages() {
+            return new Promise((resolve) => {
+                const images = document.querySelectorAll('.printable-content img');
+                let loaded = 0;
+                const total = images.length;
+
+                if (total === 0) {
+                    resolve();
+                    return;
+                }
+
+                images.forEach((img) => {
+                    if (img.complete) {
+                        loaded++;
+                        if (loaded === total) resolve();
+                    } else {
+                        img.onload = () => {
+                            loaded++;
+                            if (loaded === total) resolve();
+                        };
+                        img.onerror = () => {
+                            loaded++;
+                            if (loaded === total) resolve();
+                        };
+                    }
+                });
+            });
+        }
+
+        async function downloadPDF() {
+            const btn = document.getElementById('pdfBtn');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Loading images...';
+            btn.disabled = true;
+            
+            const printableElement = document.querySelector('.printable-content');
+            if (!printableElement) {
+                alert('Error: Printable content not found');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                return;
+            }
+
+            try {
+                await preloadImages();
+                
+                btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Generating PDF...';
+                
+                const opt = {
+                    margin: [15, 15, 15, 15],
+                    filename: 'SS_Motors_TATA_Parts_Catalog.pdf',
+                    image: { type: 'jpeg', quality: 0.95 },
+                    html2canvas: { 
+                        scale: 2,
+                        useCORS: true,
+                        allowTaint: false,
+                        logging: false,
+                        letterRendering: true,
+                        backgroundColor: '#ffffff',
+                        removeContainer: true,
+                        imageTimeout: 15000
+                    },
+                    jsPDF: { 
+                        unit: 'mm', 
+                        format: 'a4', 
+                        orientation: 'portrait',
+                        compress: true
+                    },
+                    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                };
+                
+                await html2pdf().set(opt).from(printableElement).save();
+                
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            } catch (error) {
+                console.error('PDF generation error:', error);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+                const usePrint = confirm('PDF generation encountered an issue. Would you like to use the browser Print function instead? (Press OK to print, or Cancel to try again)');
+                if (usePrint) {
+                    window.print();
+                }
+            }
+        }
+
+        function printPage() {
+            window.print();
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
